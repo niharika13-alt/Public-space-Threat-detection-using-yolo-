@@ -1,4 +1,4 @@
-"""
+ """
 SQLite persistence layer.
 
 Design notes
