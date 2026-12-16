@@ -37,6 +37,30 @@ CREATE TABLE IF NOT EXISTS cameras (
     created_at  TEXT NOT NULL
 );
 
+CREATE TABLE IF NOT EXISTS zones (
+    id                  TEXT PRIMARY KEY,
+    camera_id           TEXT NOT NULL,
+    name                TEXT NOT NULL,
+    zone_type           TEXT NOT NULL CHECK (
+        zone_type IN ('crowd', 'clear_path', 'restricted')
+    ),
+    polygon             TEXT NOT NULL,
+    capacity_limit      INTEGER DEFAULT 0,
+    occupancy_seconds   INTEGER DEFAULT 5,
+    enabled             INTEGER DEFAULT 1,
+    created_at          TEXT NOT NULL,
+    updated_at          TEXT NOT NULL,
+    FOREIGN KEY (camera_id) REFERENCES cameras(id)
+        ON DELETE CASCADE
+);
+
+CREATE INDEX IF NOT EXISTS idx_zones_camera
+ON zones(camera_id);
+
+CREATE INDEX IF NOT EXISTS idx_zones_enabled
+ON zones(enabled);
+
+
 CREATE TABLE IF NOT EXISTS detections (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     ts          TEXT NOT NULL,
