@@ -1,0 +1,16 @@
+# SENTINEL AI - Python 3.11 (Windows 11, CPU only)
+#
+# IMPORTANT: install CPU-only PyTorch FIRST (smaller download, no CUDA):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cpu
+# then:
+#   pip install -r requirements.txt
+
+streamlit>=1.40
+plotly>=5.24
+pandas>=2.2
+numpy>=1.26,<3
+opencv-python>=4.9
+ultralytics>=8.3
+reportlab>=4.2
+pillow>=10.0
+pytest>=8.0

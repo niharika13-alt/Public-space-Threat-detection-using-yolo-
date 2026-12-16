@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+data/*.db*
+data/uploads/
+evidence/*
+reports/*
+logs/*
+!evidence/.gitkeep
+!reports/.gitkeep
+!logs/.gitkeep
