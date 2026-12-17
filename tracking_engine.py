@@ -1,4 +1,4 @@
-"""
+ """
 Lightweight multi-object tracker (IoU + centroid matching, no extra dependencies).
 
 Why not ByteTrack/DeepSORT? On an 8 GB CPU-only laptop we want zero additional
